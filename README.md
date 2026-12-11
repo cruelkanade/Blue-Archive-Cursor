@@ -1,65 +1,81 @@
-# KuroCursor
+<p align="center">
+  <a href="https://commons.wikimedia.org/wiki/File:Blue_Archive_EN_logo.svg">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/d/d0/Blue_Archive_EN_logo.svg" alt="Blue Archive" width="240">
+  </a>
+</p>
+<h1 align="center">Kuro Cursor</h1>
 
-A lightweight cursor-theme manager for Ubuntu / GNOME X11. Mix individual static and animated cursors from different themes, preview them at actual pixel size, and save your own cursor scheme.
+<p align="center">自由搭配 · 动态光标 · 自定义尺寸 · 浏览器兼容</p>
 
-[中文说明](README.zh-CN.md) · [Changelog](CHANGELOG.md)
+![KuroCursor 主界面（原创测试素材）](docs/preview.png)
 
-![KuroCursor interface with synthetic test materials](docs/preview.png)
+## 主要功能
 
-## Features
+- 22 种指针用途；支持混搭不同主题。
+- 支持多选导入 Windows CUR、ANI、ICO 和 Linux Xcursor 文件。
+- 16–128 px 实际尺寸缩放，同步调整动画与点击热点。
+- 独立保存多套方案；应用后不需要后台常驻。
+- 补全常用 Xcursor 指针别名，并提供 Firefox / Chromium Snap 同步工具。
+- 类 ChatGPT 网页的简洁界面：主界面只保留「导入素材」与「保存并应用」。
 
-- A clean two-button workflow: select a cursor role, choose a material, save and apply.
-- 22 cursor roles; mix installed Xcursor themes with imported `.cur`, `.ani`, `.ico`, and Xcursor files.
-- Animated previews, 16–128 px real image sizes, proportional hotspot scaling, and reusable schemes.
-- Complete Xcursor themes with common X11/GTK/Qt/browser aliases.
-- Optional Firefox / Chromium Snap theme sharing through the `icon-themes` content interface.
-- A small Python/Tkinter application; no Electron, web server, or resident daemon.
+## 安装与启动
 
-## Install
-
-Target environment: Ubuntu 22.04, GNOME, X11. Extract the source archive or clone the repository, then run:
+已针对 Ubuntu 22.04 / GNOME X11 开发。在源码目录执行：
 
 ```bash
 bash install.sh
 ```
 
-The installer uses system Python, Tkinter and Pillow. It asks before installing missing APT dependencies. Run as your desktop user, not root. Use `bash install.sh --no-launch` to skip automatic startup. Existing schemes, imports, and previously installed themes are preserved.
-
-Launch from the GNOME application menu, or run:
+安装器使用系统 Python、Tkinter 与 Pillow，缺少依赖时会询问是否通过 APT 安装。请使用普通桌面用户运行，不要用 sudo 运行安装器。安装时不会自动修改鼠标主题。使用 `bash install.sh --no-launch` 可跳过安装后的自动启动。
 
 ```bash
 kurocursor
 ```
 
-If the current shell has not loaded `~/.local/bin`, use `~/.local/bin/kurocursor` or `export PATH="$HOME/.local/bin:$PATH"`. From the source directory, `bash kurocursor` works after dependencies are installed.
+也可从 GNOME 应用菜单启动。如果当前终端无法识别命令，使用 `~/.local/bin/kurocursor` 或执行 `export PATH="$HOME/.local/bin:$PATH"`。在源码目录中也支持 `bash kurocursor`。
 
-## Use
+## 使用方式
 
-1. Select the cursor role on the left.
-2. Select a theme or **All materials** on the right, and choose a cursor. You can also import several supported files at once using the file dialog; hold Ctrl or Shift to select them. ZIP files must be extracted first.
-3. Choose a real pixel size and select **Save & apply**. The first save asks for a scheme name.
-4. Use the scheme selector to load a saved scheme, save a copy, or replace its base theme. The ellipsis menu contains reset and compatibility tools.
+1. 左侧点选指针用途，右侧直接点击素材。可以从不同主题中组合指针。
+2. 选择实际像素尺寸，预览动画并点「保存并应用」。首次保存时输入方案名称。
+3. 通过顶部方案选择器恢复其他方案；另存为新方案、整套替换等功能也在方案菜单中。
+4. 「导入素材」支持 Ctrl / Shift 多选。导入后出现在「我的素材」中；ZIP 素材包需要先解压。
 
-This repository is the **source-only edition**. It discovers installed system/user themes, and can import your own cursor assets. Third-party cursor packs are not redistributed here. The screenshots use generated geometric test cursors, not bundled themes. If you already have the full local v0.5.0 edition, upgrading with this source package does not remove its existing materials.
+本仓库为**独立源码版**，不附带第三方游戏角色鼠标素材。系统中已经安装的光标主题仍可直接使用，用户可自行合法获取并导入素材。
 
-![Custom menu](docs/menu.png)
+![顶部菜单](docs/menu.png)
 
-## Firefox / Chromium Snap
+## Firefox / Chromium Snap 兼容
 
-After saving and applying a scheme, close the browser and run:
+先保存并应用主题，完全退出浏览器，然后运行：
 
 ```bash
 kurocursor snap check
 kurocursor snap sync
 ```
 
-The optional helper builds a local unsigned, strictly confined content snap with cursor assets only, then installs/connects it after confirmation (sudo may be required). It leaves browser data, existing providers and browser sandboxing intact. Reopen the browser after synchronization, and repeat sync when you change the theme or size. Websites that deliberately supply their own CSS cursor images are not overridden.
+也可以从右上角 `⋯` 菜单启动同步终端。兼容脚本同时识别 `content` 和 `content[icon-themes]` 输出格式。同步会在确认后创建本机生成、未经商店签名的纯光标内容包，通过 Snap `icon-themes` 接口共享素材，可能需要 sudo。包内没有可执行应用或 hooks，不修改个人浏览器资料，不断开现有主题接口，不关闭沙盒。同步后重新打开浏览器。修改方案或尺寸后需要再次同步。
 
-`kurocursor snap remove` removes only the local provider. Compatibility is intended for GNOME X11; other desktops, Wayland and Flatpak are not guaranteed. The original interface parser fix for both `content` and `content[icon-themes]` is retained.
+`kurocursor snap remove` 仅移除本工具的本地主题提供包。Wayland、其他桌面环境及 Flatpak 尚未验证；网页主动使用 CSS `cursor: url(...)` 指定的图像不会被系统主题覆盖。
 
-## Development and tests
+## 文件与卸载
 
-Install `python3-tk`, `python3-pil`, `libxcursor1`, `xvfb`, and `xauth` on Ubuntu. Tests generate their own static CUR/ICO, animated ANI and Xcursor fixtures in temporary directories. They do not download artwork or modify real GNOME settings.
+- `~/Apps/KuroCursor/`：应用。
+- `~/.local/bin/kurocursor`：启动命令。
+- `${XDG_CONFIG_HOME:-~/.config}/kurocursor/`：用户素材、方案及原始设置备份。
+- `~/.icons/`、`${XDG_DATA_HOME:-~/.local/share}/icons/`：生成的主题。
+
+如需卸载，可先通过菜单恢复 GNOME 默认指针或首次应用前的设置。如果安装过 Snap 兼容层，先执行 `kurocursor snap remove`，再卸载：
+
+```bash
+bash ~/Apps/KuroCursor/uninstall.sh
+```
+
+卸载应用不会删除用户素材、方案、生成的主题和 GNOME 设置。
+
+## 开发测试
+
+Ubuntu 下安装 `python3-tk`、`python3-pil`、`libxcursor1`、`xvfb`、`xauth`。测试会在临时目录生成原创 CUR/ICO/ANI/Xcursor 样本，不下载素材，不修改真实桌面设置。
 
 ```bash
 KUROCURSOR_NATIVE_TEST=1 /usr/bin/python3 test_kurocursor.py
@@ -67,23 +83,14 @@ xvfb-run -a /usr/bin/python3 test_gui.py
 xvfb-run -a /usr/bin/python3 test_popups.py
 ```
 
-The GitHub Actions workflow runs the same tests. Real Snap installation and rendering need an actual desktop; they are not covered by headless CI.
+仓库包含 GitHub Actions 回归测试配置。CI 无法代替实际 Ubuntu / Firefox Snap 显示验证。
 
-## Data and uninstall
+## 版权与许可证
 
-- `~/Apps/KuroCursor/`: installed application.
-- `~/.local/bin/kurocursor`: command-line launcher.
-- `${XDG_CONFIG_HOME:-~/.config}/kurocursor/`: saved schemes, imported assets, and initial settings backup.
-- `~/.icons/` and `${XDG_DATA_HOME:-~/.local/share}/icons/`: generated themes.
+本项目是独立的非官方工具，最初源于将《蔚蓝档案》鼠标主题移植到 Ubuntu 的需求。感谢 [Maki 的 Blue Archive Cursors](https://github.com/makipom/BlueArchive-Cursors)。
 
-Restore the default cursor or original settings in the menu before uninstalling if desired. If installed, remove the optional Snap provider separately with `kurocursor snap remove`.
+页首 Blue Archive 标志引用自 [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Blue_Archive_EN_logo.svg)，相关商标归其权利人所有，仅用于说明项目灵感来源。本项目与游戏官方无隶属、授权或合作关系。仓库不包含第三方鼠标素材包或角色图片。
 
-```bash
-bash ~/Apps/KuroCursor/uninstall.sh
-```
+KuroCursor 自身的开源许可证尚未确定。公开发布前需确认授权，详见 [版权声明](NOTICE.md)。
 
-Uninstalling the application preserves user themes, saved schemes and imported files.
-
-## Credits and licensing
-
-See [NOTICE.md](NOTICE.md). No third-party artwork is included. KuroCursor's source-code license has not yet been selected; this package is prepared for a private initial repository pending the owner's license decision.
+[版本更新记录](CHANGELOG.md)

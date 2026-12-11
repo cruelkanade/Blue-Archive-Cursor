@@ -1,27 +1,25 @@
-# Changelog
+# 版本更新记录
 
-## 0.5.0 — source-only repository edition
+## v0.5.0 — GitHub 源码版
 
-- Prepared a standalone repository without third-party cursor bundles or character artwork.
-- Preserved the v0.5.0 UI and conversion/storage/Snap engines; the source selector now handles installations without optional bundled themes.
-- Made the installer tolerate absent optional examples and retain existing local materials.
-- Replaced external-asset test dependencies with generated geometric fixtures, and added a GitHub Actions regression workflow.
-- Added source-only bilingual documentation and synthetic-material screenshots.
+- 统一使用中文项目文档，页首引用 Blue Archive 标志并注明来源。
+- 整理独立源码仓库，不打包第三方鼠标主题合集或角色图片。
+- 保留 v0.5.0 界面、光标转换、方案存储与 Snap 兼容功能；素材库支持没有可选内置主题的安装环境。
+- 安装器兼容缺少可选素材目录的源码版，升级时保留用户已有素材。
+- 使用原创几何光标测试样本，增加 GitHub Actions 回归测试。
 
-## 0.5.0 — original local edition
+## v0.5.0 — 本地版
 
-- Replaced native Tk menubar and comboboxes with ChatGPT-inspired rounded selectors and a compact ellipsis tools popup.
-- Updated neutral palette, cursor cards, focus/hover states, and preview panel.
-- Added scrollable popups with keyboard navigation and outside-click dismissal.
-- Kept desktop titlebar, file chooser, and confirmation dialogs native.
-- No changes to cursor conversion, saved-scheme storage, or Snap compatibility engine.
-- Added popup interaction tests and updated screenshots.
+- 使用类 ChatGPT 网页的圆角选择器和「⋯」弹出菜单，替换 Tk 原生菜单栏和下拉框。
+- 统一中性色配色、素材卡片、预览区域与选中状态。
+- 弹出菜单支持键盘导航、滚动及点击外部关闭。
+- 系统标题栏、文件选择器和确认对话框仍使用原生控件。
+- 保留光标转换、方案管理和 Snap 兼容引擎，新增弹出菜单交互测试。
 
-## 0.4.0
+## v0.4.0
 
-- Simplified visual hierarchy, compact theme/size controls, and clearer selected material and role indicators.
-- Kept the two-button workflow, saved schemes and real-size animation previews.
-- Fixed recognition of both `content` and `content[icon-themes]` Snap connection formats.
-- Added `kurocursor` command with browser synchronization subcommands and an interactive terminal entry in the Tools menu.
-- Preserved the v0.3.0 theme format and the original install paths.
-- Added bilingual repository documentation and third-party notices.
+- 简化视觉层级、主题与尺寸选择控件，改进素材和指针用途的选中状态。
+- 保留两个主要操作按钮、方案管理及实际像素动画预览。
+- 修复 Snap 接口检测，同时识别 `content` 与 `content[icon-themes]` 格式。
+- 增加 `kurocursor` 命令行入口及浏览器同步子命令。
+- 保留 v0.3.0 主题格式、安装路径与已有用户数据。
