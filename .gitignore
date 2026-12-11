@@ -1,0 +1,24 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.snap
+*.log
+.DS_Store
+.kurocursor-app
+.env
+.env.*
+config/
+user-data/
+schemes.json
+active.json
+materials.json
+original-settings.json
+# Optional locally obtained packs must not be committed.
+examples/windows/
+examples/themes/
+assets/
+*.zip
+*.cur
+*.ani
+*.ico

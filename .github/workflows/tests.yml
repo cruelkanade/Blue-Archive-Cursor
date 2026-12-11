@@ -1,0 +1,22 @@
+name: KuroCursor tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install test dependencies
+        run: sudo apt-get update && sudo apt-get install -y python3-tk python3-pil libxcursor1 xvfb xauth
+      - name: Check shell scripts
+        run: for script in install.sh uninstall.sh kurocursor; do bash -n "$script" || exit 1; done
+      - name: Cursor formats and theme generation
+        run: KUROCURSOR_NATIVE_TEST=1 /usr/bin/python3 test_kurocursor.py
+      - name: GUI interaction
+        run: xvfb-run -a /usr/bin/python3 test_gui.py
+      - name: Popup interaction
+        run: xvfb-run -a /usr/bin/python3 test_popups.py

@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+set -euo pipefail
+case "${1:-gui}" in
+  --version|-V) echo 'KuroCursor 0.5.0'; exit 0 ;;
+  --help|-h)
+    cat <<'HELP'
+KuroCursor 0.5.0
+Usage:
+  kurocursor                 Open cursor manager
+  kurocursor snap check      Check browser theme sharing
+  kurocursor snap sync       Sync the active theme to Snap browsers
+  kurocursor snap remove     Remove only the local theme provider
+  kurocursor --version       Print version
+HELP
+    exit 0 ;;
+esac
+root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+if [[ ! -f "$root/app.py" || ! -f "$root/theme_store.py" ]]; then root="$HOME/Apps/KuroCursor"; fi
+[[ -f "$root/app.py" ]] || { echo 'KuroCursor is not installed. Run bash install.sh first.' >&2; exit 1; }
+case "${1:-gui}" in
+  gui) [[ $# -le 1 ]] || { echo 'Usage: kurocursor [gui]' >&2; exit 2; }; exec /usr/bin/python3 "$root/app.py" ;;
+  snap) shift; exec /usr/bin/python3 "$root/snap_bridge.py" "$@" ;;
+  *) echo 'Unknown command. Run kurocursor --help.' >&2; exit 2 ;;
+esac
